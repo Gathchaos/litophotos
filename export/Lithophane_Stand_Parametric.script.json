@@ -9,8 +9,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[S5 Fijo] Ancho nominal PCB y litofanía",
-        "expression": "156 mm",
+        "comment": "[S5 Medido] Ancho real PCB (calibre: 156.2 mm)",
+        "expression": "156.2 mm",
         "name": "panel_w",
         "unit": "mm"
       }
@@ -18,8 +18,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[S5 Fijo] Alto nominal PCB y litofanía",
-        "expression": "120 mm",
+        "comment": "[S5 Medido] Alto real PCB (calibre: 120.2 mm)",
+        "expression": "120.2 mm",
         "name": "panel_h",
         "unit": "mm"
       }
@@ -45,8 +45,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[S5 Ajustable] Holgura por lado en cavidad interior (+0.8 total)",
-        "expression": "0.4 mm",
+        "comment": "[S5 Ajustado P1S] Holgura por lado en cavidad interior (+0.6 mm total, ajuste sin holgura)",
+        "expression": "0.3 mm",
         "name": "clearance_xy",
         "unit": "mm"
       }
@@ -108,8 +108,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[S5 PENDIENTE CALIBRE] Grosor real del PCB (sin conector)",
-        "expression": "1.8 mm",
+        "comment": "[S5 Medido] Grosor real PCB (calibre: 1.0 mm, trasera plana)",
+        "expression": "1 mm",
         "favorite": true,
         "name": "pcb_t",
         "unit": "mm"
@@ -118,8 +118,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[S5 PENDIENTE CALIBRE] Ancho (eje Y) de la ventana trasera para conector USB 90 deg",
-        "expression": "14 mm",
+        "comment": "[S5 Ajustado USB-C] Ancho (Y) ventana trasera USB-C (con holgura conector)",
+        "expression": "15 mm",
         "favorite": true,
         "name": "usb_notch_w",
         "unit": "mm"
@@ -128,8 +128,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[S5 PENDIENTE CALIBRE] Largo (eje X) de la ventana trasera para conector USB 90 deg",
-        "expression": "8 mm",
+        "comment": "[S5 Ajustado USB-C] Largo (X) ventana trasera USB-C (con holgura conector)",
+        "expression": "9 mm",
         "favorite": true,
         "name": "usb_notch_h",
         "unit": "mm"
@@ -403,8 +403,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[PENDIENTE CALIBRE] Distancia desde el borde izquierdo del PCB (-panel_w/2) al centro del conector USB trasero 90 deg",
-        "expression": "12 mm",
+        "comment": "[Medido] Distancia borde izquierdo PCB al centro USB-C 90 deg (~3 mm)",
+        "expression": "3 mm",
         "favorite": true,
         "name": "usb_edge_offset",
         "unit": "mm"
@@ -479,6 +479,24 @@
         "comment": "[DERIVADO SOPORTE] Ancho interior de la ranura inclinada",
         "expression": "total_depth + 2*stand_clearance",
         "name": "stand_slot_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[Medido] Distancia X entre taladros de esquina del PCB (150 mm)",
+        "expression": "150 mm",
+        "name": "pcb_hole_dx",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[Medido] Distancia Y entre taladros de esquina del PCB (114 mm)",
+        "expression": "114 mm",
+        "name": "pcb_hole_dy",
         "unit": "mm"
       }
     },
@@ -1183,9 +1201,9 @@
           "corner": [
             "-(out_w/2 + 1 mm + cav_w/2 - 0.5 mm)/2",
             0.0,
-            "(z_gfloor + total_depth + 1 mm)/2"
+            "(z_pcb0 - 0.15 mm + total_depth + 1 mm)/2"
           ],
-          "height": "total_depth + 1 mm - z_gfloor",
+          "height": "total_depth + 1 mm - (z_pcb0 - 0.15 mm)",
           "id": 11,
           "length": "wall_t + 1.5 mm",
           "name": "LeftSlideOpening",
@@ -1992,9 +2010,9 @@
           "corner": [
             0.0,
             "stand_y0 + stand_slot_w/2*cos(stand_tilt) + 12 mm",
-            "(stand_base_t + 2 mm + stand_base_t + stand_back_lip + 4 mm)/2"
+            "(stand_base_t + 1 mm + stand_base_t + stand_back_lip + 4 mm)/2"
           ],
-          "height": "stand_back_lip + 2 mm",
+          "height": "stand_back_lip + 3 mm",
           "id": 29,
           "length": "usb_notch_w + 8 mm",
           "name": "StandCableRelief",
