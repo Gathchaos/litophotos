@@ -1,0 +1,2134 @@
+{
+  "about": {
+    "design": "Lithophane_Stand_Parametric",
+    "format": "solidcraft/89",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.62.0"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Fijo] Ancho nominal PCB y litofanía",
+        "expression": "156 mm",
+        "name": "panel_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Fijo] Alto nominal PCB y litofanía",
+        "expression": "120 mm",
+        "name": "panel_h",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Fijo] Ancho ventana frontal visible",
+        "expression": "143 mm",
+        "name": "window_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Fijo] Alto ventana frontal visible",
+        "expression": "107 mm",
+        "name": "window_h",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Ajustable] Holgura por lado en cavidad interior (+0.8 total)",
+        "expression": "0.4 mm",
+        "name": "clearance_xy",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Ajustable] Espesor paredes laterales exteriores",
+        "expression": "4 mm",
+        "name": "wall_t",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Ajustable] Espesor cara frontal",
+        "expression": "2.4 mm",
+        "name": "front_wall_t",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Estetico] Bisel exterior frontal a 45 deg",
+        "expression": "2 mm",
+        "name": "front_chamfer",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Fijo] Grosor marco plano litofania",
+        "expression": "3.2 mm",
+        "name": "litho_t",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Ajustable] Distancia optica LED-litofania",
+        "expression": "12 mm",
+        "name": "spacer_h",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Ajustable] Espesor pared marco reflector blanco",
+        "expression": "3 mm",
+        "name": "spacer_wall",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 PENDIENTE CALIBRE] Grosor real del PCB (sin conector)",
+        "expression": "1.8 mm",
+        "favorite": true,
+        "name": "pcb_t",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 PENDIENTE CALIBRE] Ancho (eje Y) de la ventana trasera para conector USB 90 deg",
+        "expression": "14 mm",
+        "favorite": true,
+        "name": "usb_notch_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 PENDIENTE CALIBRE] Largo (eje X) de la ventana trasera para conector USB 90 deg",
+        "expression": "8 mm",
+        "favorite": true,
+        "name": "usb_notch_h",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Ajustable] Grosor tapa trasera deslizante",
+        "expression": "2.5 mm",
+        "name": "back_cover_t",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[S5 Ajustable] Holgura en guias deslizantes (PLA madera)",
+        "expression": "0.25 mm",
+        "name": "slide_clearance",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA PENDIENTE CALIBRE] Desplazamiento Y del conector USB respecto al centro del lado corto izquierdo (S6.2)",
+        "expression": "0 mm",
+        "favorite": true,
+        "name": "usb_y_offset",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA PENDIENTE CALIBRE] Desplazamiento Z del centro de la ventana USB respecto al plano medio del PCB (S6.2)",
+        "expression": "0 mm",
+        "favorite": true,
+        "name": "usb_z_offset",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA PENDIENTE CALIBRE] Profundidad (X) del escote USB en la tapa desde su canto izquierdo (S6.3 alivio interior)",
+        "expression": "10 mm",
+        "favorite": true,
+        "name": "cover_notch_d",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA] Holgura por lado del separador (156.2 = panel_w + 2*0.1)",
+        "expression": "0.1 mm",
+        "name": "spacer_clearance",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA] Penetracion del canto de la tapa en la pared (deja pared residual >= 2.2 mm)",
+        "expression": "1.5 mm",
+        "name": "guide_engage",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA] Cara vertical en la punta del bisel de la tapa (evita filo de cuchillo)",
+        "expression": "0.6 mm",
+        "name": "cover_tip",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA] Material de carcasa sobre el techo de la guia en la boca",
+        "expression": "1 mm",
+        "name": "rear_lip",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA] Ancho (Y) rebaje de una de la tapa",
+        "expression": "16 mm",
+        "name": "nail_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA] Largo (X) rebaje de una desde el canto izquierdo",
+        "expression": "10 mm",
+        "name": "nail_l",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA] Profundidad rebaje de una",
+        "expression": "1 mm",
+        "name": "nail_d",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA] Posicion Y del rebaje de una",
+        "expression": "35 mm",
+        "name": "nail_y",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Cavidad interior X",
+        "expression": "panel_w + 2*clearance_xy",
+        "name": "cav_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Cavidad interior Y",
+        "expression": "panel_h + 2*clearance_xy",
+        "name": "cav_h",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Exterior carcasa X",
+        "expression": "cav_w + 2*wall_t",
+        "name": "out_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Exterior carcasa Y",
+        "expression": "cav_h + 2*wall_t",
+        "name": "out_h",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Z cara trasera de la pared frontal = base litofania",
+        "expression": "front_wall_t",
+        "name": "z_litho0",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Z base del separador",
+        "expression": "z_litho0 + litho_t",
+        "name": "z_spacer0",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Z base del PCB",
+        "expression": "z_spacer0 + spacer_h",
+        "name": "z_pcb0",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Apilado Z nominal sin recesos",
+        "expression": "front_wall_t + litho_t + spacer_h + pcb_t + back_cover_t",
+        "name": "stack_nominal",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[ESTETICA] Radio de las 4 esquinas verticales exteriores (>4.5 debilita la pared de la guia en las esquinas)",
+        "expression": "4 mm",
+        "name": "corner_r",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[ESTETICA] Radio de suavizado entre bisel 45 y cara lateral",
+        "expression": "3 mm",
+        "name": "bezel_round",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[ESTETICA] Radio del canto exterior trasero del marco",
+        "expression": "1 mm",
+        "name": "rear_round",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[EXTRA] Holgura en altura (Z) entre el PCB y la cara interior de la tapa: absorbe tolerancia de impresion de la litofania y componentes traseros",
+        "expression": "0.5 mm",
+        "favorite": true,
+        "name": "z_slack",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Z cara interior de la tapa (PCB + z_slack)",
+        "expression": "z_pcb0 + pcb_t + z_slack",
+        "name": "z_cover0",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Z suelo de la guia",
+        "expression": "z_cover0 - slide_clearance",
+        "name": "z_gfloor",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Z techo 45 de la guia en la boca",
+        "expression": "z_cover0 + cover_tip + guide_engage + slide_clearance*sqrt(2)",
+        "name": "z_gmouth",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO] Profundidad total carcasa (objetivo 22-25 mm)",
+        "expression": "z_gmouth + rear_lip",
+        "name": "total_depth",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[PENDIENTE CALIBRE] Distancia desde el borde izquierdo del PCB (-panel_w/2) al centro del conector USB trasero 90 deg",
+        "expression": "12 mm",
+        "favorite": true,
+        "name": "usb_edge_offset",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[SOPORTE] Ancho (X) del soporte de sobremesa (valido para horizontal 164.8 y vertical 128.8)",
+        "expression": "110 mm",
+        "name": "stand_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[SOPORTE] Angulo de inclinacion trasera del marco en el soporte",
+        "expression": "10 deg",
+        "name": "stand_tilt",
+        "unit": "deg"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[SOPORTE] Holgura por lado de la ranura del soporte para encaje suave en PLA madera",
+        "expression": "0.4 mm",
+        "name": "stand_clearance",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[SOPORTE] Espesor de la base bajo el punto mas bajo de la ranura",
+        "expression": "6 mm",
+        "name": "stand_base_t",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[SOPORTE] Altura del labio delantero (<10.9 mm para no tapar la litofania)",
+        "expression": "8 mm",
+        "name": "stand_front_lip",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[SOPORTE] Altura de la pared trasera de apoyo del soporte",
+        "expression": "16 mm",
+        "name": "stand_back_lip",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[SOPORTE] Desplazamiento Y de colocacion del soporte en el ensamblaje",
+        "expression": "-115 mm",
+        "name": "stand_y0",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[DERIVADO SOPORTE] Ancho interior de la ranura inclinada",
+        "expression": "total_depth + 2*stand_clearance",
+        "name": "stand_slot_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "housing_wood"
+          ],
+          "centred": true,
+          "corner": [
+            0.0,
+            0.0,
+            "total_depth/2"
+          ],
+          "height": "total_depth",
+          "id": 1,
+          "length": "out_w",
+          "name": "HousingBlock",
+          "operation": "new_body",
+          "param_names": [
+            "d1",
+            "d2",
+            "d3"
+          ],
+          "requested_body_names": [
+            "housing_wood"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "out_h"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "housing_wood",
+          "edge_names": [
+            "F1:+x|F1:+y",
+            "F1:+y|F1:-x",
+            "F1:+x|F1:-y",
+            "F1:-x|F1:-y"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                82.4,
+                64.4,
+                22.853553390593277
+              ],
+              "min": [
+                -82.4,
+                -64.4,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                82.4,
+                64.4,
+                22.853553390593277
+              ],
+              "min": [
+                -82.4,
+                -64.4,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                82.4,
+                64.4,
+                22.853553390593277
+              ],
+              "min": [
+                -82.4,
+                -64.4,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                82.4,
+                64.4,
+                22.853553390593277
+              ],
+              "min": [
+                -82.4,
+                -64.4,
+                0.0
+              ]
+            }
+          ],
+          "edges": [
+            [
+              82.4,
+              64.4,
+              11.0
+            ],
+            [
+              -82.4,
+              64.4,
+              11.0
+            ],
+            [
+              82.4,
+              -64.4,
+              11.0
+            ],
+            [
+              -82.4,
+              -64.4,
+              11.0
+            ]
+          ],
+          "id": 21,
+          "name": "OuterCornerRound",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d44"
+          ],
+          "radius": "corner_r",
+          "suppressed": false,
+          "tangent_chain": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "housing_wood",
+          "distance": "front_chamfer",
+          "edge_names": [
+            "F1:+y|F1:-z"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                82.4,
+                64.4,
+                22.85355339059328
+              ],
+              "min": [
+                -82.4,
+                -64.4,
+                0.0
+              ]
+            }
+          ],
+          "edges": [
+            [
+              0.0,
+              64.4,
+              0.0
+            ]
+          ],
+          "id": 2,
+          "name": "FrontBevel45",
+          "param_names": [
+            "d4"
+          ],
+          "suppressed": false,
+          "type": "chamfer"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            0.0,
+            0.0,
+            "front_wall_t + (total_depth - front_wall_t + 1 mm)/2"
+          ],
+          "height": "total_depth - front_wall_t + 1 mm",
+          "id": 3,
+          "length": "cav_w",
+          "name": "CavityStraight",
+          "operation": "cut",
+          "param_names": [
+            "d5",
+            "d6",
+            "d7"
+          ],
+          "participants": [
+            "housing_wood"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "cav_h"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            0.0,
+            0.0,
+            "(front_wall_t + 2 mm)/2 - 1 mm"
+          ],
+          "height": "front_wall_t + 2 mm",
+          "id": 4,
+          "length": "window_w",
+          "name": "FrontWindow",
+          "operation": "cut",
+          "param_names": [
+            "d8",
+            "d9",
+            "d10"
+          ],
+          "participants": [
+            "housing_wood"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "window_h"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 5,
+          "name": "GrooveTopSketch",
+          "param_names": [
+            "d11"
+          ],
+          "plane": {
+            "base": {
+              "name": "YZ",
+              "type": "origin"
+            },
+            "distance": "-out_w/2 - 1 mm",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 4,
+              "p": 4
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "cav_h/2",
+                  "y": "z_gfloor"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  60.4,
+                  19.150000000000002
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "cav_h/2 + guide_engage + slide_clearance",
+                  "y": "z_gfloor"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  62.15,
+                  19.150000000000002
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "cav_h/2 + guide_engage + slide_clearance",
+                  "y": "z_cover0 + cover_tip + slide_clearance*(sqrt(2) - 1)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  62.15,
+                  20.103553390593277
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "cav_h/2",
+                  "y": "z_gmouth"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  60.4,
+                  21.853553390593277
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "out_w/2 + 1 mm + cav_w/2 + guide_engage + slide_clearance"
+          },
+          "id": 6,
+          "name": "GrooveTop",
+          "operation": "cut",
+          "param_names": [
+            "d12"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 5,
+          "suppressed": false,
+          "targets": [
+            "housing_wood"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 7,
+          "name": "GrooveBottomSketch",
+          "param_names": [
+            "d13"
+          ],
+          "plane": {
+            "base": {
+              "name": "YZ",
+              "type": "origin"
+            },
+            "distance": "-out_w/2 - 1 mm",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 4,
+              "p": 4
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-cav_h/2",
+                  "y": "z_gfloor"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -60.4,
+                  19.150000000000002
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(cav_h/2 + guide_engage + slide_clearance)",
+                  "y": "z_gfloor"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  -62.15,
+                  19.150000000000002
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(cav_h/2 + guide_engage + slide_clearance)",
+                  "y": "z_cover0 + cover_tip + slide_clearance*(sqrt(2) - 1)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  -62.15,
+                  20.103553390593277
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-cav_h/2",
+                  "y": "z_gmouth"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  -60.4,
+                  21.853553390593277
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "out_w/2 + 1 mm + cav_w/2 + guide_engage + slide_clearance"
+          },
+          "id": 8,
+          "name": "GrooveBottom",
+          "operation": "cut",
+          "param_names": [
+            "d14"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 7,
+          "suppressed": false,
+          "targets": [
+            "housing_wood"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 9,
+          "name": "GrooveRightSketch",
+          "plane": {
+            "plane": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x_dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y_dir": [
+                -0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "type": "custom"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 4,
+              "p": 4
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "cav_w/2",
+                  "y": "z_gfloor"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  78.4,
+                  19.150000000000002
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "cav_w/2 + guide_engage + slide_clearance",
+                  "y": "z_gfloor"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  80.15,
+                  19.150000000000002
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "cav_w/2 + guide_engage + slide_clearance",
+                  "y": "z_cover0 + cover_tip + slide_clearance*(sqrt(2) - 1)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  80.15,
+                  20.103553390593277
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "cav_w/2",
+                  "y": "z_gmouth"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  78.4,
+                  21.853553390593277
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "symmetric",
+            "distance": "cav_h + 2*(guide_engage + slide_clearance)"
+          },
+          "id": 10,
+          "name": "GrooveRight",
+          "operation": "cut",
+          "param_names": [
+            "d15"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 9,
+          "suppressed": false,
+          "targets": [
+            "housing_wood"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            "-(out_w/2 + 1 mm + cav_w/2 - 0.5 mm)/2",
+            0.0,
+            "(z_gfloor + total_depth + 1 mm)/2"
+          ],
+          "height": "total_depth + 1 mm - z_gfloor",
+          "id": 11,
+          "length": "wall_t + 1.5 mm",
+          "name": "LeftSlideOpening",
+          "operation": "cut",
+          "param_names": [
+            "d16",
+            "d17",
+            "d18"
+          ],
+          "participants": [
+            "housing_wood"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "cav_h"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "spacer_white"
+          ],
+          "centred": true,
+          "corner": [
+            0.0,
+            0.0,
+            "z_spacer0 + spacer_h/2"
+          ],
+          "height": "spacer_h",
+          "id": 13,
+          "length": "panel_w + 2*spacer_clearance",
+          "name": "SpacerOuter",
+          "operation": "new_body",
+          "param_names": [
+            "d22",
+            "d23",
+            "d24"
+          ],
+          "requested_body_names": [
+            "spacer_white"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "panel_h + 2*spacer_clearance"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            0.0,
+            0.0,
+            "z_spacer0 + spacer_h/2"
+          ],
+          "height": "spacer_h + 2 mm",
+          "id": 14,
+          "length": "panel_w + 2*spacer_clearance - 2*spacer_wall",
+          "name": "SpacerInner",
+          "operation": "cut",
+          "param_names": [
+            "d25",
+            "d26",
+            "d27"
+          ],
+          "participants": [
+            "spacer_white"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "panel_h + 2*spacer_clearance - 2*spacer_wall"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "back_cover_wood"
+          ],
+          "corner": [
+            "-out_w/2",
+            "-(cav_h/2 + guide_engage)",
+            "z_cover0"
+          ],
+          "height": "back_cover_t",
+          "id": 15,
+          "length": "out_w/2 + cav_w/2 + guide_engage",
+          "name": "CoverPlate",
+          "operation": "new_body",
+          "param_names": [
+            "d28",
+            "d29",
+            "d30"
+          ],
+          "requested_body_names": [
+            "back_cover_wood"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "cav_h + 2*guide_engage"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "back_cover_wood",
+          "distance": "back_cover_t - cover_tip",
+          "edge_names": [
+            "F15:+x|F15:+z",
+            "F15:+y|F15:+z",
+            "F15:+z|F15:-y"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                79.9,
+                61.9,
+                21.900000000000002
+              ],
+              "min": [
+                -82.4,
+                -61.9,
+                19.400000000000002
+              ]
+            },
+            {
+              "dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                79.9,
+                61.9,
+                21.900000000000002
+              ],
+              "min": [
+                -82.4,
+                -61.9,
+                19.400000000000002
+              ]
+            },
+            {
+              "dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                79.9,
+                61.9,
+                21.900000000000002
+              ],
+              "min": [
+                -82.4,
+                -61.9,
+                19.400000000000002
+              ]
+            }
+          ],
+          "edges": [
+            [
+              79.9,
+              0.0,
+              21.9
+            ],
+            [
+              0.0,
+              61.9,
+              21.9
+            ],
+            [
+              0.0,
+              -61.9,
+              21.9
+            ]
+          ],
+          "id": 16,
+          "name": "CoverBevel45",
+          "param_names": [
+            "d31"
+          ],
+          "suppressed": false,
+          "tangent_chain": false,
+          "type": "chamfer"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            "-panel_w/2 + usb_edge_offset",
+            "usb_y_offset",
+            "z_cover0 + back_cover_t/2"
+          ],
+          "height": "back_cover_t + 2 mm",
+          "id": 17,
+          "length": "usb_notch_h",
+          "name": "CoverUsbNotch",
+          "operation": "cut",
+          "param_names": [
+            "d32",
+            "d33",
+            "d34"
+          ],
+          "participants": [
+            "back_cover_wood"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "usb_notch_w"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            "-out_w/2 - 1 mm + (nail_l + 1 mm)/2",
+            "nail_y",
+            "z_cover0 + back_cover_t - nail_d + (nail_d + 1 mm)/2"
+          ],
+          "height": "nail_d + 1 mm",
+          "id": 18,
+          "length": "nail_l + 1 mm",
+          "name": "CoverNailRecess",
+          "operation": "cut",
+          "param_names": [
+            "d35",
+            "d36",
+            "d37"
+          ],
+          "participants": [
+            "back_cover_wood"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "nail_w"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "ref_litho"
+          ],
+          "centred": true,
+          "corner": [
+            0.0,
+            0.0,
+            "z_litho0 + litho_t/2"
+          ],
+          "height": "litho_t",
+          "id": 19,
+          "length": "panel_w",
+          "name": "RefLitho",
+          "operation": "new_body",
+          "param_names": [
+            "d38",
+            "d39",
+            "d40"
+          ],
+          "requested_body_names": [
+            "ref_litho"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "panel_h"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "ref_pcb"
+          ],
+          "centred": true,
+          "corner": [
+            0.0,
+            0.0,
+            "z_pcb0 + pcb_t/2"
+          ],
+          "height": "pcb_t",
+          "id": 20,
+          "length": "panel_w",
+          "name": "RefPcb",
+          "operation": "new_body",
+          "param_names": [
+            "d41",
+            "d42",
+            "d43"
+          ],
+          "requested_body_names": [
+            "ref_pcb"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "panel_h"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "housing_wood",
+          "edge_names": [
+            "F1:+y|F1:+z"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                82.4,
+                64.4,
+                22.85355339059328
+              ],
+              "min": [
+                -82.40000000000002,
+                -64.4,
+                -1.3973609731246299e-14
+              ]
+            }
+          ],
+          "edges": [
+            [
+              0.0,
+              64.4,
+              22.8535533906
+            ]
+          ],
+          "id": 22,
+          "name": "RearRimRound",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d45"
+          ],
+          "radius": "rear_round",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "housing_wood",
+          "edge_names": [
+            "F1:+y|F2:blend(F1:+y|F1:-z)"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                82.4,
+                64.4,
+                22.853553390593284
+              ],
+              "min": [
+                -82.40000000000002,
+                -64.4,
+                -1.3973609731246299e-14
+              ]
+            }
+          ],
+          "edges": [
+            [
+              0.0,
+              64.4,
+              2.0
+            ]
+          ],
+          "id": 23,
+          "name": "BezelBlend",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d46"
+          ],
+          "radius": "bezel_round",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "cover_outline"
+          ],
+          "centred": true,
+          "corner": [
+            0.0,
+            0.0,
+            "z_cover0 + back_cover_t/2"
+          ],
+          "height": "back_cover_t + 4 mm",
+          "id": 24,
+          "length": "out_w",
+          "name": "CoverOutlineBox",
+          "operation": "new_body",
+          "param_names": [
+            "d47",
+            "d48",
+            "d49"
+          ],
+          "requested_body_names": [
+            "cover_outline"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "out_h"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "cover_outline",
+          "edge_names": [
+            "F24:+x|F24:+y",
+            "F24:+y|F24:-x",
+            "F24:+x|F24:-y",
+            "F24:-x|F24:-y"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                82.4,
+                64.4,
+                23.900000000000002
+              ],
+              "min": [
+                -82.4,
+                -64.4,
+                17.400000000000002
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                82.4,
+                64.4,
+                23.900000000000002
+              ],
+              "min": [
+                -82.4,
+                -64.4,
+                17.400000000000002
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                82.4,
+                64.4,
+                23.900000000000002
+              ],
+              "min": [
+                -82.4,
+                -64.4,
+                17.400000000000002
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                82.4,
+                64.4,
+                23.900000000000002
+              ],
+              "min": [
+                -82.4,
+                -64.4,
+                17.400000000000002
+              ]
+            }
+          ],
+          "edges": [
+            [
+              82.4,
+              64.4,
+              20.65
+            ],
+            [
+              -82.4,
+              64.4,
+              20.65
+            ],
+            [
+              82.4,
+              -64.4,
+              20.65
+            ],
+            [
+              -82.4,
+              -64.4,
+              20.65
+            ]
+          ],
+          "id": 25,
+          "name": "CoverOutlineRound",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d50"
+          ],
+          "radius": "corner_r",
+          "suppressed": false,
+          "tangent_chain": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 26,
+          "keep_tools": false,
+          "name": "CoverTrimToOutline",
+          "operation": "intersect",
+          "suppressed": false,
+          "target": "back_cover_wood",
+          "tools": [
+            "cover_outline"
+          ],
+          "type": "combine"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 27,
+          "name": "StandProfileSketch",
+          "plane": {
+            "name": "YZ",
+            "type": "origin"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 8,
+              "p": 8
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l7",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 1,
+                "construction": false,
+                "id": "l8",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "stand_y0 - stand_slot_w/2*cos(stand_tilt) - 12 mm"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -138.89330332092527,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "stand_y0 + stand_slot_w/2*cos(stand_tilt) + 18 mm"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  -85.10669667907472,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "stand_y0 + stand_slot_w/2*cos(stand_tilt) + stand_back_lip*sin(stand_tilt) + 6 mm",
+                  "y": "stand_base_t + stand_back_lip*cos(stand_tilt)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  -94.32832583640383,
+                  21.75692404819533
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "stand_y0 + stand_slot_w/2*cos(stand_tilt) + stand_back_lip*sin(stand_tilt)",
+                  "y": "stand_base_t + stand_back_lip*cos(stand_tilt)"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  -100.32832583640383,
+                  21.75692404819533
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "stand_y0 + stand_slot_w/2*cos(stand_tilt)",
+                  "y": "stand_base_t"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  -103.10669667907472,
+                  6.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "stand_y0 - stand_slot_w/2*cos(stand_tilt)",
+                  "y": "stand_base_t + stand_slot_w*sin(stand_tilt)"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  -126.89330332092528,
+                  10.194220530457429
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "stand_y0 - stand_slot_w/2*cos(stand_tilt) + stand_front_lip*sin(stand_tilt)",
+                  "y": "stand_base_t + stand_slot_w*sin(stand_tilt) + stand_front_lip*cos(stand_tilt)"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  -125.50411789958984,
+                  18.072682554555094
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "stand_y0 - stand_slot_w/2*cos(stand_tilt) + stand_front_lip*sin(stand_tilt) - 5 mm",
+                  "y": "stand_base_t + stand_slot_w*sin(stand_tilt) + stand_front_lip*cos(stand_tilt)"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  -130.50411789958986,
+                  18.072682554555094
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "stand_wood"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "symmetric",
+            "distance": "stand_w"
+          },
+          "id": 28,
+          "name": "StandBody",
+          "operation": "new_body",
+          "param_names": [
+            "d19"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "stand_wood"
+          ],
+          "sketch": 27,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            0.0,
+            "stand_y0 + stand_slot_w/2*cos(stand_tilt) + 12 mm",
+            "(stand_base_t + 2 mm + stand_base_t + stand_back_lip + 4 mm)/2"
+          ],
+          "height": "stand_back_lip + 2 mm",
+          "id": 29,
+          "length": "usb_notch_w + 8 mm",
+          "name": "StandCableRelief",
+          "operation": "cut",
+          "param_names": [
+            "d20",
+            "d21",
+            "d51"
+          ],
+          "participants": [
+            "stand_wood"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "26 mm"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "stand_wood",
+          "edge_names": [
+            "F28:side:l8|F28:top",
+            "F28:bottom|F28:side:l8",
+            "F28:side:l2|F28:top",
+            "F28:bottom|F28:side:l2"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                -0.42104099490949215,
+                -0.9070416090817581
+              ],
+              "max": [
+                55.0,
+                -85.10669667907472,
+                21.75692404819533
+              ],
+              "min": [
+                -55.0,
+                -138.89330332092527,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.42104099490949215,
+                -0.9070416090817581
+              ],
+              "max": [
+                55.0,
+                -85.10669667907472,
+                21.75692404819533
+              ],
+              "min": [
+                -55.0,
+                -138.89330332092527,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.390242079773673,
+                0.9207122890316596
+              ],
+              "max": [
+                55.0,
+                -85.10669667907472,
+                21.75692404819533
+              ],
+              "min": [
+                -55.0,
+                -138.89330332092527,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.390242079773673,
+                0.9207122890316596
+              ],
+              "max": [
+                55.0,
+                -85.10669667907472,
+                21.75692404819533
+              ],
+              "min": [
+                -55.0,
+                -138.89330332092527,
+                0.0
+              ]
+            }
+          ],
+          "edges": [
+            [
+              55.0,
+              -134.7,
+              9.0
+            ],
+            [
+              -55.0,
+              -134.7,
+              9.0
+            ],
+            [
+              55.0,
+              -89.7,
+              10.9
+            ],
+            [
+              -55.0,
+              -89.7,
+              10.9
+            ]
+          ],
+          "id": 30,
+          "name": "StandOuterCornerRound",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d52"
+          ],
+          "radius": "corner_r",
+          "suppressed": false,
+          "tangent_chain": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    }
+  ]
+}

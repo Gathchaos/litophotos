@@ -1,0 +1,9 @@
+# SolidCraft backups and lock files
+*.bak
+.~*.lock
+*.sc.bak
+*.json.bak
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
