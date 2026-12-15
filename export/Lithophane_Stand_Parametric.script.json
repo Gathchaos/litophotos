@@ -422,8 +422,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[SOPORTE] Angulo de inclinacion trasera del marco en el soporte",
-        "expression": "10 deg",
+        "comment": "[SOPORTE] Angulo de inclinacion trasera (7 deg para maxima estabilidad vertical)",
+        "expression": "7 deg",
         "name": "stand_tilt",
         "unit": "deg"
       }
@@ -431,8 +431,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[SOPORTE] Holgura por lado de la ranura del soporte para encaje suave en PLA madera",
-        "expression": "0.4 mm",
+        "comment": "[SOPORTE] Holgura por lado de la ranura (ajuste firme sin cabeceo)",
+        "expression": "0.3 mm",
         "name": "stand_clearance",
         "unit": "mm"
       }
@@ -458,8 +458,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[SOPORTE] Altura de la pared trasera de apoyo del soporte",
-        "expression": "16 mm",
+        "comment": "[SOPORTE] Altura pared trasera de apoyo (alta para estabilidad vertical)",
+        "expression": "24 mm",
         "name": "stand_back_lip",
         "unit": "mm"
       }
@@ -468,7 +468,7 @@
       "command": "parameters.add",
       "params": {
         "comment": "[SOPORTE] Desplazamiento Y de colocacion del soporte en el ensamblaje",
-        "expression": "-115 mm",
+        "expression": "-120 mm",
         "name": "stand_y0",
         "unit": "mm"
       }
@@ -497,6 +497,34 @@
         "comment": "[Medido] Distancia Y entre taladros de esquina del PCB (114 mm)",
         "expression": "114 mm",
         "name": "pcb_hole_dy",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[Medido] Altura LEDs SMD sobre la cara frontal del PCB (total PCB+LED = 1.8 mm)",
+        "expression": "0.8 mm",
+        "favorite": true,
+        "name": "led_h",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[SOPORTE] Extension frontal de la base",
+        "expression": "16 mm",
+        "name": "stand_front_foot",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[SOPORTE] Extension trasera contrapeso (antivuelco en vertical)",
+        "expression": "32 mm",
+        "name": "stand_back_foot",
         "unit": "mm"
       }
     },
@@ -1201,9 +1229,9 @@
           "corner": [
             "-(out_w/2 + 1 mm + cav_w/2 - 0.5 mm)/2",
             0.0,
-            "(z_pcb0 - 0.15 mm + total_depth + 1 mm)/2"
+            "(z_pcb0 - led_h - 0.5 mm + total_depth + 1 mm)/2"
           ],
-          "height": "total_depth + 1 mm - (z_pcb0 - 0.15 mm)",
+          "height": "total_depth + 1 mm - (z_pcb0 - led_h - 0.5 mm)",
           "id": 11,
           "length": "wall_t + 1.5 mm",
           "name": "LeftSlideOpening",
@@ -1792,7 +1820,35 @@
       "command": "timeline.add",
       "params": {
         "feature": {
-          "id": 27,
+          "corner": [
+            "-(panel_w/2 + spacer_clearance + 1 mm)",
+            "-(panel_h/2 + spacer_clearance - spacer_wall)",
+            "z_pcb0 - led_h - 0.4 mm"
+          ],
+          "height": "led_h + 1.4 mm",
+          "id": 36,
+          "length": "spacer_wall + 2 mm",
+          "name": "SpacerLedRelief",
+          "operation": "cut",
+          "param_names": [
+            "d53",
+            "d54",
+            "d55"
+          ],
+          "participants": [
+            "spacer_white"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "panel_h + 2*spacer_clearance - 2*spacer_wall"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 37,
           "name": "StandProfileSketch",
           "plane": {
             "name": "YZ",
@@ -1873,36 +1929,36 @@
               },
               {
                 "exprs": {
-                  "x": "stand_y0 - stand_slot_w/2*cos(stand_tilt) - 12 mm"
+                  "x": "stand_y0 - stand_slot_w/2*cos(stand_tilt) - stand_front_foot"
                 },
                 "fixed": true,
                 "id": "p1",
                 "pos": [
-                  -138.89330332092527,
+                  -147.4904851573276,
                   0.0
                 ]
               },
               {
                 "exprs": {
-                  "x": "stand_y0 + stand_slot_w/2*cos(stand_tilt) + 18 mm"
+                  "x": "stand_y0 + stand_slot_w/2*cos(stand_tilt) + stand_back_foot"
                 },
                 "fixed": true,
                 "id": "p2",
                 "pos": [
-                  -85.10669667907472,
+                  -76.50951484267237,
                   0.0
                 ]
               },
               {
                 "exprs": {
-                  "x": "stand_y0 + stand_slot_w/2*cos(stand_tilt) + stand_back_lip*sin(stand_tilt) + 6 mm",
+                  "x": "stand_y0 + stand_slot_w/2*cos(stand_tilt) + stand_back_lip*sin(stand_tilt) + 7 mm",
                   "y": "stand_base_t + stand_back_lip*cos(stand_tilt)"
                 },
                 "fixed": true,
                 "id": "p3",
                 "pos": [
-                  -94.32832583640383,
-                  21.75692404819533
+                  -98.58465060094883,
+                  29.821107639391727
                 ]
               },
               {
@@ -1913,8 +1969,8 @@
                 "fixed": true,
                 "id": "p4",
                 "pos": [
-                  -100.32832583640383,
-                  21.75692404819533
+                  -105.58465060094883,
+                  29.821107639391727
                 ]
               },
               {
@@ -1925,7 +1981,7 @@
                 "fixed": true,
                 "id": "p5",
                 "pos": [
-                  -103.10669667907472,
+                  -108.50951484267237,
                   6.0
                 ]
               },
@@ -1937,8 +1993,8 @@
                 "fixed": true,
                 "id": "p6",
                 "pos": [
-                  -126.89330332092528,
-                  10.194220530457429
+                  -131.4904851573276,
+                  8.82170834920763
                 ]
               },
               {
@@ -1949,20 +2005,20 @@
                 "fixed": true,
                 "id": "p7",
                 "pos": [
-                  -125.50411789958984,
-                  18.072682554555094
+                  -130.51553041008643,
+                  16.762077562338206
                 ]
               },
               {
                 "exprs": {
-                  "x": "stand_y0 - stand_slot_w/2*cos(stand_tilt) + stand_front_lip*sin(stand_tilt) - 5 mm",
+                  "x": "stand_y0 - stand_slot_w/2*cos(stand_tilt) + stand_front_lip*sin(stand_tilt) - 6 mm",
                   "y": "stand_base_t + stand_slot_w*sin(stand_tilt) + stand_front_lip*cos(stand_tilt)"
                 },
                 "fixed": true,
                 "id": "p8",
                 "pos": [
-                  -130.50411789958986,
-                  18.072682554555094
+                  -136.51553041008643,
+                  16.762077562338206
                 ]
               }
             ]
@@ -1984,7 +2040,7 @@
             "direction": "symmetric",
             "distance": "stand_w"
           },
-          "id": 28,
+          "id": 38,
           "name": "StandBody",
           "operation": "new_body",
           "param_names": [
@@ -1996,7 +2052,7 @@
           "requested_body_names": [
             "stand_wood"
           ],
-          "sketch": 27,
+          "sketch": 37,
           "suppressed": false,
           "type": "extrude"
         }
@@ -2009,11 +2065,11 @@
           "centred": true,
           "corner": [
             0.0,
-            "stand_y0 + stand_slot_w/2*cos(stand_tilt) + 12 mm",
+            "stand_y0 + stand_slot_w/2*cos(stand_tilt) + stand_back_foot/2",
             "(stand_base_t + 1 mm + stand_base_t + stand_back_lip + 4 mm)/2"
           ],
           "height": "stand_back_lip + 3 mm",
-          "id": 29,
+          "id": 39,
           "length": "usb_notch_w + 8 mm",
           "name": "StandCableRelief",
           "operation": "cut",
@@ -2027,7 +2083,7 @@
           ],
           "suppressed": false,
           "type": "box",
-          "width": "26 mm"
+          "width": "stand_back_foot + 8 mm"
         }
       }
     },
@@ -2037,77 +2093,77 @@
         "feature": {
           "body": "stand_wood",
           "edge_names": [
-            "F28:side:l8|F28:top",
-            "F28:bottom|F28:side:l8",
-            "F28:side:l2|F28:top",
-            "F28:bottom|F28:side:l2"
+            "F38:side:l8|F38:top",
+            "F38:bottom|F38:side:l8",
+            "F38:side:l2|F38:top",
+            "F38:bottom|F38:side:l2"
           ],
           "edge_refs": [
             {
               "dir": [
                 0.0,
-                -0.42104099490949215,
-                -0.9070416090817581
+                -0.5477784274010942,
+                -0.8366234484366215
               ],
               "max": [
                 55.0,
-                -85.10669667907472,
-                21.75692404819533
+                -76.50951484267237,
+                29.82110763939173
               ],
               "min": [
                 -55.0,
-                -138.89330332092527,
+                -147.4904851573276,
                 0.0
               ]
             },
             {
               "dir": [
                 0.0,
-                -0.42104099490949215,
-                -0.9070416090817581
+                -0.5477784274010942,
+                -0.8366234484366215
               ],
               "max": [
                 55.0,
-                -85.10669667907472,
-                21.75692404819533
+                -76.50951484267237,
+                29.82110763939173
               ],
               "min": [
                 -55.0,
-                -138.89330332092527,
+                -147.4904851573276,
                 0.0
               ]
             },
             {
               "dir": [
                 0.0,
-                -0.390242079773673,
-                0.9207122890316596
+                -0.5949738942099898,
+                0.8037450249977289
               ],
               "max": [
                 55.0,
-                -85.10669667907472,
-                21.75692404819533
+                -76.50951484267237,
+                29.82110763939173
               ],
               "min": [
                 -55.0,
-                -138.89330332092527,
+                -147.4904851573276,
                 0.0
               ]
             },
             {
               "dir": [
                 0.0,
-                -0.390242079773673,
-                0.9207122890316596
+                -0.5949738942099898,
+                0.8037450249977289
               ],
               "max": [
                 55.0,
-                -85.10669667907472,
-                21.75692404819533
+                -76.50951484267237,
+                29.82110763939173
               ],
               "min": [
                 -55.0,
-                -138.89330332092527,
+                -147.4904851573276,
                 0.0
               ]
             }
@@ -2115,26 +2171,26 @@
           "edges": [
             [
               55.0,
-              -134.7,
-              9.0
+              -141.5,
+              8.4
             ],
             [
               -55.0,
-              -134.7,
-              9.0
+              -141.5,
+              8.4
             ],
             [
               55.0,
-              -89.7,
-              10.9
+              -88.0,
+              14.9
             ],
             [
               -55.0,
-              -89.7,
-              10.9
+              -88.0,
+              14.9
             ]
           ],
-          "id": 30,
+          "id": 40,
           "name": "StandOuterCornerRound",
           "overflow": "keep_edges",
           "param_names": [
