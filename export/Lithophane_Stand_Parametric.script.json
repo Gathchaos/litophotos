@@ -54,8 +54,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[S5 Ajustable] Espesor paredes laterales exteriores",
-        "expression": "4 mm",
+        "comment": "[S5 Antiluz] Espesor paredes laterales exteriores (5 mm para bloquear fuga de luz en PLA madera)",
+        "expression": "5 mm",
         "name": "wall_t",
         "unit": "mm"
       }
@@ -63,8 +63,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[S5 Ajustable] Espesor cara frontal",
-        "expression": "2.4 mm",
+        "comment": "[S5 Antiluz] Espesor cara frontal (3 mm para bloquear fuga de luz)",
+        "expression": "3 mm",
         "name": "front_wall_t",
         "unit": "mm"
       }
@@ -431,8 +431,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[SOPORTE] Holgura por lado de la ranura (ajuste firme sin cabeceo)",
-        "expression": "0.3 mm",
+        "comment": "[SOPORTE] Holgura por lado de la ranura (0.15 mm/lado = ajuste firme sin holgura en P1S)",
+        "expression": "0.15 mm",
         "name": "stand_clearance",
         "unit": "mm"
       }
