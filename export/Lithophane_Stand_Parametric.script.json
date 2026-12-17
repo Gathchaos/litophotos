@@ -90,8 +90,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[S5 Ajustable] Distancia optica LED-litofania",
-        "expression": "12 mm",
+        "comment": "[S5 Ajustado] Distancia optica LED-litofania (0.5 mm mas bajo para dar margen a la cinta doble cara)",
+        "expression": "11.5 mm",
         "name": "spacer_h",
         "unit": "mm"
       }
@@ -357,8 +357,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "[EXTRA] Holgura en altura (Z) entre el PCB y la cara interior de la tapa: absorbe tolerancia de impresion de la litofania y componentes traseros",
-        "expression": "0.5 mm",
+        "comment": "[EXTRA] Holgura Z entre PCB y tapa (1.0 mm para cinta doble cara, mantiene total_depth=23.15 mm)",
+        "expression": "1 mm",
         "favorite": true,
         "name": "z_slack",
         "unit": "mm"
@@ -525,6 +525,15 @@
         "comment": "[SOPORTE] Extension trasera contrapeso (antivuelco en vertical)",
         "expression": "32 mm",
         "name": "stand_back_foot",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "[Ajuste PCB] Escalon de 2 mm en la pared derecha (+X) del marco bajo la guia para evitar interferencia del PCB",
+        "expression": "2 mm",
+        "name": "right_pcb_step",
         "unit": "mm"
       }
     },
@@ -2201,6 +2210,62 @@
           "tangent_chain": false,
           "turn": "auto",
           "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "panel_w/2 + spacer_clearance - spacer_wall - 1 mm",
+            "-(panel_h/2 + spacer_clearance - spacer_wall)",
+            "z_pcb0 - led_h - 0.4 mm"
+          ],
+          "height": "led_h + 1.4 mm",
+          "id": 41,
+          "length": "spacer_wall + 2 mm",
+          "name": "SpacerLedReliefRight",
+          "operation": "cut",
+          "param_names": [
+            "d56",
+            "d57",
+            "d58"
+          ],
+          "participants": [
+            "spacer_white"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "panel_h + 2*spacer_clearance - 2*spacer_wall"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "cav_w/2 - 0.5 mm",
+            "-cav_h/2",
+            "z_pcb0 - led_h - 0.5 mm"
+          ],
+          "height": "z_gfloor - (z_pcb0 - led_h - 0.5 mm)",
+          "id": 42,
+          "length": "right_pcb_step + 0.5 mm",
+          "name": "HousingRightPcbStep",
+          "operation": "cut",
+          "param_names": [
+            "d59",
+            "d60",
+            "d61"
+          ],
+          "participants": [
+            "housing_wood"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "cav_h"
         }
       }
     }
