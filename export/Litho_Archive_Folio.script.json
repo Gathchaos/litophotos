@@ -1,0 +1,1922 @@
+{
+  "about": {
+    "design": "Untitled",
+    "format": "solidcraft/95",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.67.1"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Ancho litofania",
+        "expression": "156 mm",
+        "name": "litho_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Alto litofania",
+        "expression": "120 mm",
+        "name": "litho_h",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Grosor litofania",
+        "expression": "3.2 mm",
+        "name": "litho_t",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Ancho de cada ranura (holgura 0.7 mm para que no roce el relieve)",
+        "expression": "3.9 mm",
+        "name": "slot_t",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Holgura lateral por lado para la litofania",
+        "expression": "0.6 mm",
+        "name": "slot_xy_clr",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Tabique separador central entre las 2 litofanias",
+        "expression": "2 mm",
+        "name": "mid_wall",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Espesor del suelo interior",
+        "expression": "5 mm",
+        "name": "base_t",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Ancho exterior total (paredes laterales 7.4 mm para bisagra oculta)",
+        "expression": "172 mm",
+        "name": "case_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Altura exterior total cerrado",
+        "expression": "128 mm",
+        "name": "case_h",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Fondo en la base (estabilidad sin pie saliente)",
+        "expression": "26 mm",
+        "name": "depth_bot",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Fondo en la parte superior (silueta conica estilizada)",
+        "expression": "18 mm",
+        "name": "depth_top",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Altura del zocalo retranqueado (shadow gap)",
+        "expression": "3 mm",
+        "name": "plinth_h",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Retranqueo del zocalo inferior",
+        "expression": "2 mm",
+        "name": "plinth_inset",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Altura del hombro izquierdo (eje bisagra)",
+        "expression": "114 mm",
+        "name": "z_hi",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Altura del hombro derecho (apertura diagonal)",
+        "expression": "68 mm",
+        "name": "z_lo",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Holgura de cierre en la linea diagonal",
+        "expression": "0.4 mm",
+        "name": "seam_gap",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Posicion X del pasador de filamento 1.75 mm (fuera de la ranura)",
+        "expression": "-82.3 mm",
+        "name": "pin_x",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Diametro taladro a presion en el cuerpo para filamento 1.75 mm",
+        "expression": "1.85 mm",
+        "name": "pin_d_press",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Diametro taladro libre en la tapa para giro suave",
+        "expression": "2.15 mm",
+        "name": "pin_d_free",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Ancho de la lengueta central de la bisagra en la tapa",
+        "expression": "8 mm",
+        "name": "knuckle_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Holgura axial por lado de la bisagra",
+        "expression": "0.35 mm",
+        "name": "knuckle_clr",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 1,
+          "name": "TaperSideSketch",
+          "param_names": [
+            "d1"
+          ],
+          "plane": {
+            "base": {
+              "name": "YZ",
+              "type": "origin"
+            },
+            "distance": "-case_w/2",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 8,
+              "p": 8
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l7",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 1,
+                "construction": false,
+                "id": "l8",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(depth_bot/2 - plinth_inset)"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -11.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "depth_bot/2 - plinth_inset"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  11.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "depth_bot/2 - plinth_inset",
+                  "y": "plinth_h - 1.5 mm"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  11.0,
+                  1.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "depth_bot/2",
+                  "y": "plinth_h + 0.5 mm"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  13.0,
+                  3.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "depth_top/2",
+                  "y": "case_h"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  9.0,
+                  128.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-depth_top/2",
+                  "y": "case_h"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  -9.0,
+                  128.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-depth_bot/2",
+                  "y": "plinth_h + 0.5 mm"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  -13.0,
+                  3.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(depth_bot/2 - plinth_inset)",
+                  "y": "plinth_h - 1.5 mm"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  -11.0,
+                  1.5
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "archive_body"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "case_w"
+          },
+          "id": 2,
+          "name": "BodyOuter",
+          "operation": "new_body",
+          "param_names": [
+            "d2"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "archive_body"
+          ],
+          "sketch": 1,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "archive_body",
+          "edge_names": [
+            "F2:side:l4|F2:start",
+            "F2:side:l4|F2:top",
+            "F2:side:l6|F2:start",
+            "F2:side:l6|F2:top"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                -0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                -0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            }
+          ],
+          "edges": [
+            [
+              -86.0,
+              11.0,
+              50.0
+            ],
+            [
+              86.0,
+              11.0,
+              50.0
+            ],
+            [
+              -86.0,
+              -11.0,
+              50.0
+            ],
+            [
+              86.0,
+              -11.0,
+              50.0
+            ]
+          ],
+          "id": 3,
+          "name": "BodyOuterCorners",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d3"
+          ],
+          "radius": "3 mm",
+          "suppressed": false,
+          "tangent_chain": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "archive_lid"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "case_w"
+          },
+          "id": 4,
+          "name": "LidOuter",
+          "operation": "new_body",
+          "param_names": [
+            "d4"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "archive_lid"
+          ],
+          "sketch": 1,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "archive_lid",
+          "edge_names": [
+            "F4:side:l4|F4:start",
+            "F4:side:l4|F4:top",
+            "F4:side:l6|F4:start",
+            "F4:side:l6|F4:top"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                -0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                -0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            }
+          ],
+          "edges": [
+            [
+              -86.0,
+              11.0,
+              50.0
+            ],
+            [
+              86.0,
+              11.0,
+              50.0
+            ],
+            [
+              -86.0,
+              -11.0,
+              50.0
+            ],
+            [
+              86.0,
+              -11.0,
+              50.0
+            ]
+          ],
+          "id": 5,
+          "name": "LidOuterCorners",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d5"
+          ],
+          "radius": "3 mm",
+          "suppressed": false,
+          "tangent_chain": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 6,
+          "name": "BodyCutTopSketch",
+          "param_names": [
+            "d6"
+          ],
+          "plane": {
+            "base": {
+              "name": "XZ",
+              "type": "origin"
+            },
+            "distance": "-depth_bot",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 8,
+              "p": 8
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l7",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 1,
+                "construction": false,
+                "id": "l8",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-case_w/2 - 2 mm",
+                  "y": "-(z_hi - 2.5 mm)"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -88.0,
+                  -111.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "pin_x + 3.4 mm",
+                  "y": "-(z_hi - 2.5 mm)"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  -78.89999999999999,
+                  -111.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "pin_x + 3.4 mm",
+                  "y": "-z_hi"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  -78.89999999999999,
+                  -114.0
+                ]
+              },
+              {
+                "exprs": {
+                  "y": "-z_hi"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  -68.0,
+                  -114.0
+                ]
+              },
+              {
+                "exprs": {
+                  "y": "-z_lo"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  71.0,
+                  -68.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "case_w/2 + 2 mm",
+                  "y": "-z_lo"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  88.0,
+                  -68.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "case_w/2 + 2 mm",
+                  "y": "-(case_h + 5 mm)"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  88.0,
+                  -133.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-case_w/2 - 2 mm",
+                  "y": "-(case_h + 5 mm)"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  -88.0,
+                  -133.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "2*depth_bot"
+          },
+          "id": 7,
+          "name": "BodyDiagCut",
+          "operation": "cut",
+          "param_names": [
+            "d7"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 6,
+          "suppressed": false,
+          "targets": [
+            "archive_body"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            "pin_x",
+            "-(knuckle_w/2 + knuckle_clr + 2.5 mm)",
+            "z_hi - 1.5 mm"
+          ],
+          "height": "8 mm",
+          "id": 8,
+          "length": "7.2 mm",
+          "name": "BodyKnuckleLeft",
+          "operation": "join",
+          "param_names": [
+            "d8",
+            "d9",
+            "d10"
+          ],
+          "participants": [
+            "archive_body"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "5 mm"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            "pin_x",
+            "knuckle_w/2 + knuckle_clr + 2.5 mm",
+            "z_hi - 1.5 mm"
+          ],
+          "height": "8 mm",
+          "id": 9,
+          "length": "7.2 mm",
+          "name": "BodyKnuckleRight",
+          "operation": "join",
+          "param_names": [
+            "d11",
+            "d12",
+            "d13"
+          ],
+          "participants": [
+            "archive_body"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "5 mm"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 10,
+          "name": "BodyTrimBackSketch",
+          "param_names": [
+            "d14"
+          ],
+          "plane": {
+            "base": {
+              "name": "YZ",
+              "type": "origin"
+            },
+            "distance": "-case_w/2",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 8,
+              "p": 8
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l7",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 1,
+                "construction": false,
+                "id": "l8",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(depth_bot/2 - plinth_inset)"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -11.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "depth_bot/2 - plinth_inset"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  11.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "depth_bot/2 - plinth_inset",
+                  "y": "plinth_h - 1.5 mm"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  11.0,
+                  1.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "depth_bot/2",
+                  "y": "plinth_h + 0.5 mm"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  13.0,
+                  3.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "depth_top/2",
+                  "y": "case_h"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  9.0,
+                  128.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-depth_top/2",
+                  "y": "case_h"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  -9.0,
+                  128.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-depth_bot/2",
+                  "y": "plinth_h + 0.5 mm"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  -13.0,
+                  3.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(depth_bot/2 - plinth_inset)",
+                  "y": "plinth_h - 1.5 mm"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  -11.0,
+                  1.5
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "trim_env"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "case_w"
+          },
+          "id": 11,
+          "name": "TrimEnvelope",
+          "operation": "new_body",
+          "param_names": [
+            "d15"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "trim_env"
+          ],
+          "sketch": 10,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "trim_env",
+          "edge_names": [
+            "F11:side:l4|F11:start",
+            "F11:side:l4|F11:top",
+            "F11:side:l6|F11:start",
+            "F11:side:l6|F11:top"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                -0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -0.03211194469139745,
+                -0.9994842785197458
+              ],
+              "max": [
+                86.0,
+                13.0,
+                128.0
+              ],
+              "min": [
+                -86.0,
+                -13.0,
+                0.0
+              ]
+            }
+          ],
+          "edges": [
+            [
+              -86.0,
+              11.0,
+              50.0
+            ],
+            [
+              86.0,
+              11.0,
+              50.0
+            ],
+            [
+              -86.0,
+              -11.0,
+              50.0
+            ],
+            [
+              86.0,
+              -11.0,
+              50.0
+            ]
+          ],
+          "id": 12,
+          "name": "TrimEnvCorners",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d16"
+          ],
+          "radius": "3 mm",
+          "suppressed": false,
+          "tangent_chain": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 13,
+          "keep_tools": false,
+          "name": "BodyTrimFlush",
+          "operation": "intersect",
+          "suppressed": false,
+          "target": "archive_body",
+          "tools": [
+            "trim_env"
+          ],
+          "type": "combine"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 14,
+          "name": "LidCutBottomSketch",
+          "param_names": [
+            "d17"
+          ],
+          "plane": {
+            "base": {
+              "name": "XZ",
+              "type": "origin"
+            },
+            "distance": "-depth_bot",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 8,
+              "p": 8
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l7",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 1,
+                "construction": false,
+                "id": "l8",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-case_w/2 - 2 mm"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -88.0,
+                  2.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "case_w/2 + 2 mm"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  88.0,
+                  2.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "case_w/2 + 2 mm",
+                  "y": "-(z_lo + seam_gap)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  88.0,
+                  -68.4
+                ]
+              },
+              {
+                "exprs": {
+                  "y": "-(z_lo + seam_gap)"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  71.0,
+                  -68.4
+                ]
+              },
+              {
+                "exprs": {
+                  "y": "-(z_hi + seam_gap)"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  -68.0,
+                  -114.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "pin_x + 3.8 mm",
+                  "y": "-(z_hi + seam_gap)"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  -78.5,
+                  -114.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "pin_x + 3.8 mm",
+                  "y": "-(z_hi + 2.8 mm)"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  -78.5,
+                  -116.8
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-case_w/2 - 2 mm",
+                  "y": "-(z_hi + 2.8 mm)"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  -88.0,
+                  -116.8
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "2*depth_bot"
+          },
+          "id": 15,
+          "name": "LidDiagCut",
+          "operation": "cut",
+          "param_names": [
+            "d18"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 14,
+          "suppressed": false,
+          "targets": [
+            "archive_lid"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            "pin_x",
+            "-knuckle_w/2",
+            "z_hi"
+          ],
+          "height": "knuckle_w",
+          "id": 16,
+          "name": "LidKnuckleBarrel",
+          "operation": "join",
+          "param_names": [
+            "d19",
+            "d20"
+          ],
+          "participants": [
+            "archive_lid"
+          ],
+          "radius": "(6.6 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            "pin_x",
+            0.0,
+            "z_hi + 2.5 mm"
+          ],
+          "height": "5 mm",
+          "id": 17,
+          "length": "6.6 mm",
+          "name": "LidKnuckleNeck",
+          "operation": "join",
+          "param_names": [
+            "d21",
+            "d22",
+            "d23"
+          ],
+          "participants": [
+            "archive_lid"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "knuckle_w"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            "pin_x",
+            "-(knuckle_w/2 + knuckle_clr)",
+            "z_hi"
+          ],
+          "height": "knuckle_w + 2*knuckle_clr",
+          "id": 18,
+          "name": "BodyKnucklePocket",
+          "operation": "cut",
+          "param_names": [
+            "d24",
+            "d25"
+          ],
+          "participants": [
+            "archive_body"
+          ],
+          "radius": "(7.4 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            "pin_x",
+            0.0,
+            "z_hi + 3 mm"
+          ],
+          "height": "6 mm",
+          "id": 19,
+          "length": "7.4 mm",
+          "name": "BodyKnuckleSlotTop",
+          "operation": "cut",
+          "param_names": [
+            "d26",
+            "d27",
+            "d28"
+          ],
+          "participants": [
+            "archive_body"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "knuckle_w + 2*knuckle_clr"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            "pin_x",
+            "-7.2 mm",
+            "z_hi"
+          ],
+          "height": "18 mm",
+          "id": 20,
+          "name": "BodyPinHole",
+          "operation": "cut",
+          "param_names": [
+            "d29",
+            "d30"
+          ],
+          "participants": [
+            "archive_body"
+          ],
+          "radius": "(pin_d_press) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            "pin_x",
+            "-(knuckle_w/2 + 1 mm)",
+            "z_hi"
+          ],
+          "height": "knuckle_w + 2 mm",
+          "id": 21,
+          "name": "LidPinHole",
+          "operation": "cut",
+          "param_names": [
+            "d31",
+            "d32"
+          ],
+          "participants": [
+            "archive_lid"
+          ],
+          "radius": "(pin_d_free) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            0.0,
+            "-(mid_wall/2 + slot_t/2)",
+            "base_t + 65 mm"
+          ],
+          "height": "130 mm",
+          "id": 22,
+          "length": "litho_w + 2*slot_xy_clr",
+          "name": "BodySlot1",
+          "operation": "cut",
+          "param_names": [
+            "d33",
+            "d34",
+            "d35"
+          ],
+          "participants": [
+            "archive_body"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "slot_t"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            0.0,
+            "mid_wall/2 + slot_t/2",
+            "base_t + 65 mm"
+          ],
+          "height": "130 mm",
+          "id": 23,
+          "length": "litho_w + 2*slot_xy_clr",
+          "name": "BodySlot2",
+          "operation": "cut",
+          "param_names": [
+            "d36",
+            "d37",
+            "d38"
+          ],
+          "participants": [
+            "archive_body"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "slot_t"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            0.0,
+            "-(mid_wall/2 + slot_t/2)",
+            "base_t + 60.5 mm"
+          ],
+          "height": "121 mm",
+          "id": 24,
+          "length": "litho_w + 2*slot_xy_clr",
+          "name": "LidSlot1",
+          "operation": "cut",
+          "param_names": [
+            "d39",
+            "d40",
+            "d41"
+          ],
+          "participants": [
+            "archive_lid"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "slot_t"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            0.0,
+            "mid_wall/2 + slot_t/2",
+            "base_t + 60.5 mm"
+          ],
+          "height": "121 mm",
+          "id": 25,
+          "length": "litho_w + 2*slot_xy_clr",
+          "name": "LidSlot2",
+          "operation": "cut",
+          "param_names": [
+            "d42",
+            "d43",
+            "d44"
+          ],
+          "participants": [
+            "archive_lid"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "slot_t"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            "case_w/2",
+            0.0,
+            "z_lo + seam_gap + 1 mm"
+          ],
+          "height": "2.4 mm",
+          "id": 26,
+          "length": "3 mm",
+          "name": "LidThumbBevelCut",
+          "operation": "cut",
+          "param_names": [
+            "d45",
+            "d46",
+            "d47"
+          ],
+          "participants": [
+            "archive_lid"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "14 mm"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "ref_litho_1"
+          ],
+          "centred": true,
+          "corner": [
+            0.0,
+            "-(mid_wall/2 + slot_t/2)",
+            "base_t + litho_h/2"
+          ],
+          "height": "litho_h",
+          "id": 27,
+          "length": "litho_w",
+          "name": "RefLitho1",
+          "operation": "new_body",
+          "param_names": [
+            "d48",
+            "d49",
+            "d50"
+          ],
+          "requested_body_names": [
+            "ref_litho_1"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "litho_t"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "ref_litho_2"
+          ],
+          "centred": true,
+          "corner": [
+            0.0,
+            "mid_wall/2 + slot_t/2",
+            "base_t + litho_h/2"
+          ],
+          "height": "litho_h",
+          "id": 28,
+          "length": "litho_w",
+          "name": "RefLitho2",
+          "operation": "new_body",
+          "param_names": [
+            "d51",
+            "d52",
+            "d53"
+          ],
+          "requested_body_names": [
+            "ref_litho_2"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "litho_t"
+        }
+      }
+    }
+  ]
+}
