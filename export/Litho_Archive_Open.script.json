@@ -90,7 +90,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "comment": "Contrafuerte trasero a 45 deg (huella total ~34 mm, antivuelco >15 deg)",
+        "comment": "Contrafuerte trasero a 45 deg (huella total ~33 mm, antivuelco >15 deg)",
         "expression": "19 mm",
         "name": "buttress_d",
         "unit": "mm"
@@ -150,10 +150,76 @@
             "type": "offset"
           },
           "sketch": {
-            "constraints": [],
+            "constraints": [
+              {
+                "c": 3,
+                "id": "k1",
+                "p": 5,
+                "type": "point_on_curve"
+              },
+              {
+                "c": 4,
+                "id": "k2",
+                "p": 5,
+                "type": "point_on_curve"
+              },
+              {
+                "a": 3,
+                "b": 8,
+                "id": "k3",
+                "type": "tangent"
+              },
+              {
+                "a": 4,
+                "b": 8,
+                "id": "k4",
+                "type": "tangent"
+              },
+              {
+                "c": 8,
+                "id": "k5",
+                "param": "d2",
+                "type": "radius",
+                "value": 8.0
+              },
+              {
+                "c": 2,
+                "id": "k6",
+                "p": 4,
+                "type": "point_on_curve"
+              },
+              {
+                "c": 3,
+                "id": "k7",
+                "p": 4,
+                "type": "point_on_curve"
+              },
+              {
+                "a": 2,
+                "b": 9,
+                "id": "k8",
+                "type": "tangent"
+              },
+              {
+                "a": 3,
+                "b": 9,
+                "id": "k9",
+                "type": "tangent"
+              },
+              {
+                "c": 9,
+                "id": "k10",
+                "param": "d3",
+                "type": "radius",
+                "value": 2.5
+              }
+            ],
             "counters": {
+              "a": 2,
+              "corner": 2,
+              "k": 10,
               "l": 8,
-              "p": 8
+              "p": 12
             },
             "curves": [
               {
@@ -172,20 +238,20 @@
               },
               {
                 "a": 3,
-                "b": 4,
+                "b": 12,
                 "construction": false,
                 "id": "l3",
                 "type": "line"
               },
               {
-                "a": 4,
-                "b": 5,
+                "a": 13,
+                "b": 9,
                 "construction": false,
                 "id": "l4",
                 "type": "line"
               },
               {
-                "a": 5,
+                "a": 10,
                 "b": 6,
                 "construction": false,
                 "id": "l5",
@@ -211,6 +277,22 @@
                 "construction": false,
                 "id": "l8",
                 "type": "line"
+              },
+              {
+                "a": 10,
+                "b": 9,
+                "c": 11,
+                "construction": false,
+                "id": "a1",
+                "type": "arc"
+              },
+              {
+                "a": 12,
+                "b": 13,
+                "c": 14,
+                "construction": false,
+                "id": "a2",
+                "type": "arc"
               }
             ],
             "points": [
@@ -260,21 +342,21 @@
                   "x": "sd/2 + buttress_d"
                 },
                 "fixed": true,
-                "id": "p4",
+                "id": "corner2",
                 "pos": [
                   26.1,
-                  4.0
+                  5.0
                 ]
               },
               {
                 "exprs": {
-                  "x": "sd/2 + 23 mm*tan(lean)"
+                  "x": "sd/2 + 24 mm*tan(lean)"
                 },
                 "fixed": true,
-                "id": "p5",
+                "id": "corner1",
                 "pos": [
-                  9.924044900766805,
-                  23.0
+                  10.04682946166971,
+                  24.0
                 ]
               },
               {
@@ -309,12 +391,72 @@
                   -6.915823158645643,
                   1.5
                 ]
+              },
+              {
+                "fixed": false,
+                "id": "p9",
+                "pos": [
+                  12.302235460458377,
+                  21.330576294902936
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p10",
+                "pos": [
+                  10.47272191521881,
+                  27.468615682763943
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  18.413091128349386,
+                  26.49366093552276
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p11",
+                "pos": [
+                  26.1,
+                  4.085263721397079
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p12",
+                "pos": [
+                  25.50964239621594,
+                  5.698727671590773
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a2.center",
+                "pos": [
+                  23.6,
+                  4.085263721397079
+                ]
               }
             ]
           },
           "suppressed": false,
           "type": "sketch"
-        }
+        },
+        "params": [
+          {
+            "expression": "8 mm",
+            "name": "d2",
+            "unit": "mm"
+          },
+          {
+            "expression": "2.5 mm",
+            "name": "d3",
+            "unit": "mm"
+          }
+        ]
       }
     },
     {
@@ -333,7 +475,7 @@
           "name": "ArchiveOpenBase",
           "operation": "new_body",
           "param_names": [
-            "d2"
+            "d4"
           ],
           "profiles": {
             "type": "all"
@@ -408,11 +550,10 @@
           "name": "OuterFrontCorners",
           "overflow": "keep_edges",
           "param_names": [
-            "d3"
+            "d5"
           ],
           "radius": "3 mm",
           "suppressed": false,
-          "tangent_chain": false,
           "turn": "auto",
           "type": "fillet"
         }
@@ -431,11 +572,11 @@
             {
               "dir": [
                 0.0,
-                0.12186934340514743,
+                0.12186934340514746,
                 0.992546151641322
               ],
               "max": [
-                81.4,
+                81.40000000000003,
                 26.1,
                 116.00000000000001
               ],
@@ -448,11 +589,11 @@
             {
               "dir": [
                 0.0,
-                0.12186934340514743,
+                0.12186934340514746,
                 0.992546151641322
               ],
               "max": [
-                81.4,
+                81.40000000000003,
                 26.1,
                 116.00000000000001
               ],
@@ -476,98 +617,26 @@
             ]
           ],
           "id": 4,
-          "name": "OuterRearCorners",
+          "name": "OuterRearSweepCorners",
           "overflow": "keep_edges",
-          "param_names": [
-            "d4"
-          ],
-          "radius": "3 mm",
-          "suppressed": false,
-          "tangent_chain": false,
-          "turn": "auto",
-          "type": "fillet"
-        }
-      }
-    },
-    {
-      "command": "timeline.add",
-      "params": {
-        "feature": {
-          "body": "archive_open",
-          "edge_names": [
-            "F2:side:l4|F2:start",
-            "F2:side:l4|F2:top"
-          ],
-          "edge_refs": [
-            {
-              "dir": [
-                0.0,
-                -0.6482520783473528,
-                0.7614257960683612
-              ],
-              "max": [
-                81.4,
-                26.1,
-                116.00000000000001
-              ],
-              "min": [
-                -81.4,
-                -6.915823158645644,
-                0.0
-              ]
-            },
-            {
-              "dir": [
-                0.0,
-                -0.6482520783473527,
-                0.7614257960683614
-              ],
-              "max": [
-                81.4,
-                26.1,
-                116.00000000000001
-              ],
-              "min": [
-                -81.4,
-                -6.915823158645644,
-                0.0
-              ]
-            }
-          ],
-          "edges": [
-            [
-              -81.4,
-              18.0,
-              13.5
-            ],
-            [
-              81.4,
-              18.0,
-              13.5
-            ]
-          ],
-          "id": 5,
-          "name": "ButtressCorners",
-          "overflow": "keep_edges",
-          "param_names": [
-            "d5"
-          ],
-          "radius": "3 mm",
-          "suppressed": false,
-          "tangent_chain": false,
-          "turn": "auto",
-          "type": "fillet"
-        }
-      }
-    },
-    {
-      "command": "timeline.add",
-      "params": {
-        "feature": {
-          "id": 6,
-          "name": "DiagSlashSketch",
           "param_names": [
             "d6"
+          ],
+          "radius": "3 mm",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 5,
+          "name": "DiagSlashSketch",
+          "param_names": [
+            "d7"
           ],
           "plane": {
             "base": {
@@ -578,28 +647,94 @@
             "type": "offset"
           },
           "sketch": {
-            "constraints": [],
+            "constraints": [
+              {
+                "c": 0,
+                "id": "k1",
+                "p": 2,
+                "type": "point_on_curve"
+              },
+              {
+                "c": 1,
+                "id": "k2",
+                "p": 2,
+                "type": "point_on_curve"
+              },
+              {
+                "a": 0,
+                "b": 6,
+                "id": "k3",
+                "type": "tangent"
+              },
+              {
+                "a": 1,
+                "b": 6,
+                "id": "k4",
+                "type": "tangent"
+              },
+              {
+                "c": 6,
+                "id": "k5",
+                "param": "d8",
+                "type": "radius",
+                "value": 10.0
+              },
+              {
+                "c": 1,
+                "id": "k6",
+                "p": 3,
+                "type": "point_on_curve"
+              },
+              {
+                "c": 2,
+                "id": "k7",
+                "p": 3,
+                "type": "point_on_curve"
+              },
+              {
+                "a": 1,
+                "b": 7,
+                "id": "k8",
+                "type": "tangent"
+              },
+              {
+                "a": 2,
+                "b": 7,
+                "id": "k9",
+                "type": "tangent"
+              },
+              {
+                "c": 7,
+                "id": "k10",
+                "param": "d9",
+                "type": "radius",
+                "value": 10.0
+              }
+            ],
             "counters": {
+              "a": 2,
+              "corner": 2,
+              "k": 10,
               "l": 6,
-              "p": 6
+              "p": 10
             },
             "curves": [
               {
                 "a": 1,
-                "b": 2,
+                "b": 7,
                 "construction": false,
                 "id": "l1",
                 "type": "line"
               },
               {
-                "a": 2,
-                "b": 3,
+                "a": 8,
+                "b": 10,
                 "construction": false,
                 "id": "l2",
                 "type": "line"
               },
               {
-                "a": 3,
+                "a": 11,
                 "b": 4,
                 "construction": false,
                 "id": "l3",
@@ -625,6 +760,22 @@
                 "construction": false,
                 "id": "l6",
                 "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "c": 9,
+                "construction": false,
+                "id": "a1",
+                "type": "arc"
+              },
+              {
+                "a": 11,
+                "b": 10,
+                "c": 12,
+                "construction": false,
+                "id": "a2",
+                "type": "arc"
               }
             ],
             "points": [
@@ -654,7 +805,7 @@
                   "y": "-z_hi"
                 },
                 "fixed": true,
-                "id": "p2",
+                "id": "corner1",
                 "pos": [
                   -71.4,
                   -112.0
@@ -666,7 +817,7 @@
                   "y": "-z_lo"
                 },
                 "fixed": true,
-                "id": "p3",
+                "id": "corner2",
                 "pos": [
                   71.4,
                   -62.0
@@ -705,12 +856,72 @@
                   -83.4,
                   -135.0
                 ]
+              },
+              {
+                "fixed": false,
+                "id": "p7",
+                "pos": [
+                  -73.1000991406175,
+                  -112.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p8",
+                "pos": [
+                  -69.79541730414024,
+                  -111.43817132497907
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  -73.1000991406175,
+                  -102.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p9",
+                "pos": [
+                  69.79541730414024,
+                  -62.56182867502093
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p10",
+                "pos": [
+                  73.1000991406175,
+                  -62.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a2.center",
+                "pos": [
+                  73.1000991406175,
+                  -72.0
+                ]
               }
             ]
           },
           "suppressed": false,
           "type": "sketch"
-        }
+        },
+        "params": [
+          {
+            "expression": "10 mm",
+            "name": "d8",
+            "unit": "mm"
+          },
+          {
+            "expression": "10 mm",
+            "name": "d9",
+            "unit": "mm"
+          }
+        ]
       }
     },
     {
@@ -722,16 +933,16 @@
             "direction": "positive",
             "distance": "90 mm"
           },
-          "id": 7,
+          "id": 6,
           "name": "DiagonalSlashCut",
           "operation": "cut",
           "param_names": [
-            "d7"
+            "d10"
           ],
           "profiles": {
             "type": "all"
           },
-          "sketch": 6,
+          "sketch": 5,
           "suppressed": false,
           "targets": [
             "archive_open"
@@ -744,10 +955,10 @@
       "command": "timeline.add",
       "params": {
         "feature": {
-          "id": 8,
+          "id": 7,
           "name": "SlotProfileSketch",
           "param_names": [
-            "d8"
+            "d11"
           ],
           "plane": {
             "base": {
@@ -938,16 +1149,16 @@
             "direction": "positive",
             "distance": "slot_w"
           },
-          "id": 9,
+          "id": 8,
           "name": "DualSlotsCut",
           "operation": "cut",
           "param_names": [
-            "d9"
+            "d12"
           ],
           "profiles": {
             "type": "all"
           },
-          "sketch": 8,
+          "sketch": 7,
           "suppressed": false,
           "targets": [
             "archive_open"
@@ -960,10 +1171,80 @@
       "command": "timeline.add",
       "params": {
         "feature": {
+          "body": "archive_open",
+          "edge_names": [
+            "F2:side:l7|F6:side:l2#[F2:side:l7,F8:side:l4]",
+            "F2:side:l5|F6:side:l2#[F2:side:l5,F8:side:l6]"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.9430411198245338,
+                -0.0405430286453217,
+                -0.33019647052679735
+              ],
+              "max": [
+                81.40000000000003,
+                26.1,
+                112.00000000000003
+              ],
+              "min": [
+                -81.4,
+                -6.915823158645644,
+                0.0
+              ]
+            },
+            {
+              "dir": [
+                -0.9430411198245338,
+                0.04054302864532169,
+                0.33019647052679746
+              ],
+              "max": [
+                81.40000000000003,
+                26.1,
+                112.00000000000003
+              ],
+              "min": [
+                -81.4,
+                -6.915823158645644,
+                0.0
+              ]
+            }
+          ],
+          "edges": [
+            [
+              0.0,
+              3.6,
+              87.0
+            ],
+            [
+              0.0,
+              17.8,
+              87.0
+            ]
+          ],
+          "id": 9,
+          "name": "TopOuterRimFillet",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d13"
+          ],
+          "radius": "0.8 mm",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
           "id": 10,
           "name": "RefLithosSketch",
           "param_names": [
-            "d10"
+            "d14"
           ],
           "plane": {
             "base": {
@@ -1166,7 +1447,7 @@
           "name": "RefLithos",
           "operation": "new_body",
           "param_names": [
-            "d11"
+            "d15"
           ],
           "profiles": {
             "type": "all"
