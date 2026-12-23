@@ -1319,13 +1319,13 @@
               {
                 "exprs": {
                   "x": "-cav_w/2 - 0.5 mm",
-                  "y": "z_litho0 + 0.5 mm"
+                  "y": "z_shelf + cap_dt"
                 },
                 "fixed": true,
                 "id": "p1",
                 "pos": [
                   -78.94999999999999,
-                  3.5
+                  7.800000000000001
                 ]
               },
               {
@@ -1379,13 +1379,13 @@
               {
                 "exprs": {
                   "x": "-out_w/2 - 1 mm",
-                  "y": "z_litho0 + 0.5 mm"
+                  "y": "z_shelf + cap_dt"
                 },
                 "fixed": true,
                 "id": "p6",
                 "pos": [
                   -85.04999999999998,
-                  3.5
+                  7.800000000000001
                 ]
               }
             ]
@@ -1614,7 +1614,7 @@
         "feature": {
           "corner": [
             "-out_w/2",
-            "-(cav_h/2 - 0.3 mm)",
+            "-(bay_h/2 - 0.25 mm)",
             "z_shelf"
           ],
           "height": "z_cover0 - z_shelf + 0.5 mm",
@@ -1632,7 +1632,7 @@
           ],
           "suppressed": false,
           "type": "box",
-          "width": "cav_h - 0.6 mm"
+          "width": "bay_h - 0.5 mm"
         }
       }
     },
@@ -1807,7 +1807,7 @@
           "extent": {
             "convention": "total_distance",
             "direction": "symmetric",
-            "distance": "cav_h + 2 mm"
+            "distance": "bay_h + 2 mm"
           },
           "id": 23,
           "name": "CoverCapDovetail",
@@ -2097,7 +2097,7 @@
           "extent": {
             "convention": "total_distance",
             "direction": "negative",
-            "distance": "out_h/2 - 2 mm",
+            "distance": "out_h/2 - corner_r",
             "distance2": "cav_h/2 - 0.3 mm"
           },
           "id": 27,
@@ -2126,7 +2126,7 @@
           "centred": true,
           "corner": [
             "-out_w/2",
-            "-(out_h/2 - 14 mm)",
+            "-(out_h/2 - corner_r - 10 mm)",
             "(z_litho0 + z_shelf)/2"
           ],
           "height": "2.2 mm",
