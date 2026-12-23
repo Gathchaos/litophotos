@@ -1431,15 +1431,14 @@
           "body_names": [
             "v2_spacer_white"
           ],
-          "centred": true,
           "corner": [
-            0.0,
-            0.0,
-            "z_shelf + spacer_h/2"
+            "-cav_w/2",
+            "-(bay_h/2 - 0.3 mm)",
+            "z_shelf"
           ],
           "height": "spacer_h",
           "id": 17,
-          "length": "bay_w - 0.6 mm",
+          "length": "cav_w/2 + bay_w/2 - 0.3 mm",
           "name": "SpacerOuter",
           "operation": "new_body",
           "param_names": [
